@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Tools - Trackonomy</title>
+    
+    <!-- ✅ GLOBAL STYLES (Required) -->
+    <link rel="stylesheet" href="global-theme.css">
+    <link rel="stylesheet" href="global-layout.css">
+    <link rel="stylesheet" href="global-components.css">
+    <link rel="stylesheet" href="logo.css">
+    
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tools.css">
+    
+    <!-- ✅ DARK MODE FIX (Load Last) -->
+    <link rel="stylesheet" href="dark-mode-fix.css">
+</head>
+<body class="tools-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="back-btn" onclick="goBackToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Financial Tools</h1>
+            <p class="page-subtitle">Powerful calculators to help you make informed financial decisions</p>
+        </div>
+
+        <!-- Financial Tools Grid -->
+        <section class="tools-section">
+            <div class="tools-container">
+                <div class="tools-grid">
+                    <!-- EMI Calculator Card -->
+                    <div class="tool-card" onclick="openCalculatorModal('emi')">
+                        <div class="tool-icon">🏠</div>
+                        <h3>EMI Calculator</h3>
+                        <p>Calculate your loan EMI and total interest</p>
+                        <div class="tool-features">
+                            <span class="feature-tag">Home Loans</span>
+                            <span class="feature-tag">Car Loans</span>
+                        </div>
+                    </div>
+
+                    <!-- SIP Calculator Card -->
+                    <div class="tool-card" onclick="openCalculatorModal('sip')">
+                        <div class="tool-icon">📈</div>
+                        <h3>SIP Calculator</h3>
+                        <p>Calculate your mutual fund SIP returns</p>
+                        <div class="tool-features">
+                            <span class="feature-tag">Mutual Funds</span>
+                            <span class="feature-tag">Investments</span>
+                        </div>
+                    </div>
+
+                    <!-- Tax Calculator Card -->
+                    <div class="tool-card" onclick="openCalculatorModal('tax')">
+                        <div class="tool-icon">💰</div>
+                        <h3>Tax Calculator</h3>
+                        <p>Calculate your income tax liability</p>
+                        <div class="tool-features">
+                            <span class="feature-tag">Income Tax</span>
+                            <span class="feature-tag">Tax Planning</span>
+                        </div>
+                    </div>
+
+                    <!-- FD Calculator Card -->
+                    <div class="tool-card" onclick="openCalculatorModal('fd')">
+                        <div class="tool-icon">🏦</div>
+                        <h3>FD Calculator</h3>
+                        <p>Calculate fixed deposit maturity amount</p>
+                        <div class="tool-features">
+                            <span class="feature-tag">Fixed Deposits</span>
+                            <span class="feature-tag">Savings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Calculator Modals -->
+    <!-- EMI Calculator Modal -->
+    <div id="emiModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>🏠 EMI Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('emi')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="emiLoanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="emiLoanAmount" placeholder="Enter loan amount" min="1000">
+                </div>
+                <div class="input-group">
+                    <label for="emiInterestRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="emiInterestRate" placeholder="Enter interest rate" min="1" max="50" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="emiLoanTenure">Loan Tenure (Years)</label>
+                    <input type="number" id="emiLoanTenure" placeholder="Enter tenure" min="1" max="30">
+                </div>
+                <button class="calculate-btn" onclick="calculateEMI()">Calculate EMI</button>
+                <div class="result-section" id="emiResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Monthly EMI:</span>
+                        <span class="result-value" id="monthlyEMI">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Payment:</span>
+                        <span class="result-value" id="totalPayment">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Interest:</span>
+                        <span class="result-value" id="totalInterest">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIP Calculator Modal -->
+    <div id="sipModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>📈 SIP Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('sip')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="sipAmount">Monthly SIP Amount (₹)</label>
+                    <input type="number" id="sipAmount" placeholder="Enter monthly SIP amount" min="500">
+                </div>
+                <div class="input-group">
+                    <label for="sipRate">Expected Annual Return (%)</label>
+                    <input type="number" id="sipRate" placeholder="Enter expected return" min="1" max="30" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="sipTenure">Investment Period (Years)</label>
+                    <input type="number" id="sipTenure" placeholder="Enter investment period" min="1" max="40">
+                </div>
+                <button class="calculate-btn" onclick="calculateSIP()">Calculate SIP</button>
+                <div class="result-section" id="sipResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Total Investment:</span>
+                        <span class="result-value" id="totalInvestment">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount:</span>
+                        <span class="result-value" id="maturityAmount">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Gains:</span>
+                        <span class="result-value" id="totalGains">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax Calculator Modal -->
+    <div id="taxModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>💰 Tax Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('tax')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="annualIncome">Annual Income (₹)</label>
+                    <input type="number" id="annualIncome" placeholder="Enter annual income" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="taxRegime">Tax Regime</label>
+                    <select id="taxRegime">
+                        <option value="old">Old Regime</option>
+                        <option value="new">New Regime</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="deductions">Total Deductions (₹)</label>
+                    <input type="number" id="deductions" placeholder="Enter total deductions" min="0">
+                </div>
+                <button class="calculate-btn" onclick="calculateTax()">Calculate Tax</button>
+                <div class="result-section" id="taxResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Taxable Income:</span>
+                        <span class="result-value" id="taxableIncome">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Income Tax:</span>
+                        <span class="result-value" id="incomeTax">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Net Income:</span>
+                        <span class="result-value" id="netIncome">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FD Calculator Modal -->
+    <div id="fdModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>🏦 FD Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('fd')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="fdAmount">Principal Amount (₹)</label>
+                    <input type="number" id="fdAmount" placeholder="Enter principal amount" min="1000">
+                </div>
+                <div class="input-group">
+                    <label for="fdRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="fdRate" placeholder="Enter interest rate" min="1" max="15" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="fdTenure">Tenure (Years)</label>
+                    <input type="number" id="fdTenure" placeholder="Enter tenure" min="1" max="10">
+                </div>
+                <div class="input-group">
+                    <label for="compoundFreq">Compounding Frequency</label>
+                    <select id="compoundFreq">
+                        <option value="1">Annually</option>
+                        <option value="2">Half-Yearly</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12">Monthly</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="calculateFD()">Calculate FD</button>
+                <div class="result-section" id="fdResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount:</span>
+                        <span class="result-value" id="fdPrincipal">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount:</span>
+                        <span class="result-value" id="fdMaturity">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="fdInterest">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script></script>
+    <script src="script.js"></script>
+    <script src="tools.js"></script>
+</body>
+</html>

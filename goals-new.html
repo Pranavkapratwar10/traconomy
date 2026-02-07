@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Goals - Trackonomy</title>
+    
+    <!-- ✅ GLOBAL STYLES (Required) -->
+    <link rel="stylesheet" href="global-theme.css">
+    <link rel="stylesheet" href="global-layout.css">
+    <link rel="stylesheet" href="global-components.css">
+    <link rel="stylesheet" href="logo.css">
+    
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="goals-new.css">
+</head>
+<body class="goals-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="back-btn" onclick="goBackToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">💰 Savings Goals</h1>
+            <p class="page-subtitle">Set and track your financial goals</p>
+            <button class="add-goal-btn" onclick="showAddGoalModal()">
+                <span>➕</span> Create New Goal
+            </button>
+        </div>
+
+        <!-- Goals Grid -->
+        <div class="goals-container">
+            <div class="goals-grid" id="goalsGrid">
+                <!-- Goals will be dynamically loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🎯</div>
+                <h3>No Goals Yet</h3>
+                <p>Start by creating your first savings goal!</p>
+                <button class="cta-btn" onclick="showAddGoalModal()">Create Your First Goal</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Goal Modal -->
+    <div class="goal-modal" id="goalModal">
+        <div class="goal-modal-content">
+            <div class="goal-modal-header">
+                <h2 id="modalTitle">Create New Goal</h2>
+                <button class="close-btn" onclick="closeGoalModal()">&times;</button>
+            </div>
+            <form class="goal-form" id="goalForm">
+                <div class="form-group">
+                    <label for="goalTitle">✏️ Goal Title *</label>
+                    <input type="text" id="goalTitle" placeholder="e.g., Emergency Fund, Vacation, New Car" required maxlength="50">
+                </div>
+                
+                <div class="form-group">
+                    <label for="goalCategory">📂 Savings Category *</label>
+                    <select id="goalCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="🏦 Fixed Deposit">🏦 Fixed Deposit</option>
+                        <option value="📊 Mutual Fund">📊 Mutual Fund</option>
+                        <option value="📈 Shares">📈 Shares</option>
+                        <option value="🥇 Gold">🥇 Gold</option>
+                        <option value="🏠 Real Estate">🏠 Real Estate</option>
+                        <option value="🚨 Emergency Fund">🚨 Emergency Fund</option>
+                        <option value="👴 Retirement Fund">👴 Retirement Fund</option>
+                    </select>
+                    <small style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; display: block;">
+                        This goal will be linked to this savings category
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetAmount">💵 Target Amount *</label>
+                    <div class="amount-input-group">
+                        <span class="currency-symbol" id="currencySymbol">$</span>
+                        <input type="number" id="targetAmount" placeholder="0.00" step="0.01" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">📅 Start Date *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endDate">🎯 Target Date *</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeGoalModal()">Cancel</button>
+                    <button type="submit" class="btn-save">💾 Create Goal</button>
+                </div>
+            </form>
+            <div class="goal-message" id="goalMessage"></div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="goals-new.js"></script>
+</body>
+</html>

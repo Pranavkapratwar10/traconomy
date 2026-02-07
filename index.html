@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackonomy - Track Your Economy</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="logo.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+<body class="landing-page">
+    <!-- Navigation Header -->
+    <header class="landing-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="signup-btn" onclick="showSignupModal()">Login</button>
+                <button class="login-btn" onclick="showLoginModal()">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Welcome to <span class="brand-highlight">Trackonomy</span>
+            </h1>
+            <p class="hero-subtitle">Your Smart Financial Companion</p>
+            <p class="hero-description">
+                Track your savings, manage expenses, and gain insights into your financial journey with powerful analytics and beautiful reports.
+            </p>
+            <div class="hero-buttons">
+                <!-- Updated button text -->
+                <button class="cta-primary" onclick="showSignupModal()">Get Started Free</button>
+                <button class="cta-secondary" onclick="scrollToFeatures()">Learn More</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Financial Tools Section -->
+    <section id="tools" class="financial-tools-section">
+        <div class="tools-container">
+            <h2 class="tools-title">Financial Tools</h2>
+            <p class="tools-subtitle">Powerful calculators to help you make informed financial decisions</p>
+            
+            <div class="tools-grid">
+                <!-- EMI Calculator Card -->
+                <div class="tool-card" onclick="openCalculatorModal('emi')">
+                    <div class="tool-icon">🏠</div>
+                    <h3>EMI Calculator</h3>
+                    <p>Calculate your loan EMI</p>
+                </div>
+
+                <!-- SIP Calculator Card -->
+                <div class="tool-card" onclick="openCalculatorModal('sip')">
+                    <div class="tool-icon">📈</div>
+                    <h3>SIP Calculator</h3>
+                    <p>Calculate SIP returns</p>
+                </div>
+
+                <!-- Tax Calculator Card -->
+                <div class="tool-card" onclick="openCalculatorModal('tax')">
+                    <div class="tool-icon">💰</div>
+                    <h3>Tax Calculator</h3>
+                    <p>Calculate income tax</p>
+                </div>
+
+                <!-- FD Calculator Card -->
+                <div class="tool-card" onclick="openCalculatorModal('fd')">
+                    <div class="tool-icon">🏦</div>
+                    <h3>FD Calculator</h3>
+                    <p>Calculate FD maturity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Trackonomy Section -->
+    <section id="features" class="why-choose-section">
+        <h2 class="why-choose-title">Why Choose Trackonomy?</h2>
+        <div class="why-choose-grid">
+            <div class="why-choose-card">
+                <div class="why-icon">📊</div>
+                <h3>Smart Analytics</h3>
+                <p>Get detailed insights into your spending patterns with beautiful charts and comprehensive reports that help you make informed financial decisions.</p>
+            </div>
+            
+            <div class="why-choose-card">
+                <div class="why-icon">🎯</div>
+                <h3>Goal Tracking</h3>
+                <p>Set and achieve your financial goals with our intuitive goal tracker. Monitor progress in real-time and stay motivated on your journey to financial freedom.</p>
+            </div>
+            
+            <div class="why-choose-card">
+                <div class="why-icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss a payment or savings deadline. Get timely email notifications for bills, EMIs, and savings goals to stay on top of your finances.</p>
+            </div>
+            
+            <div class="why-choose-card">
+                <div class="why-icon">🧮</div>
+                <h3>Financial Tools</h3>
+                <p>Access powerful calculators for EMI, SIP, Tax, and FD planning. Make smart investment decisions with accurate calculations at your fingertips.</p>
+            </div>
+            
+            <div class="why-choose-card">
+                <div class="why-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your financial data is encrypted and stored securely. We prioritize your privacy and never share your information with third parties.</p>
+            </div>
+            
+            <div class="why-choose-card">
+                <div class="why-icon">📱</div>
+                <h3>Easy to Use</h3>
+                <p>Clean, intuitive interface designed for everyone. Track your finances effortlessly with our user-friendly dashboard and simple navigation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Modals -->
+    <!-- EMI Calculator Modal -->
+    <div id="emiModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>🏠 EMI Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('emi')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="emiLoanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="emiLoanAmount" placeholder="Enter loan amount" min="1000">
+                </div>
+                <div class="input-group">
+                    <label for="emiInterestRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="emiInterestRate" placeholder="Enter interest rate" min="1" max="50" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="emiLoanTenure">Loan Tenure (Years)</label>
+                    <input type="number" id="emiLoanTenure" placeholder="Enter tenure" min="1" max="30">
+                </div>
+                <button class="calculate-btn" onclick="calculateEMI()">Calculate EMI</button>
+                <div class="result-section" id="emiResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Monthly EMI:</span>
+                        <span class="result-value" id="monthlyEMI">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Payment:</span>
+                        <span class="result-value" id="totalPayment">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Interest:</span>
+                        <span class="result-value" id="totalInterest">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIP Calculator Modal -->
+    <div id="sipModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>📈 SIP Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('sip')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="sipAmount">Monthly SIP Amount (₹)</label>
+                    <input type="number" id="sipAmount" placeholder="Enter monthly SIP amount" min="500">
+                </div>
+                <div class="input-group">
+                    <label for="sipRate">Expected Annual Return (%)</label>
+                    <input type="number" id="sipRate" placeholder="Enter expected return" min="1" max="30" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="sipTenure">Investment Period (Years)</label>
+                    <input type="number" id="sipTenure" placeholder="Enter investment period" min="1" max="40">
+                </div>
+                <button class="calculate-btn" onclick="calculateSIP()">Calculate SIP</button>
+                <div class="result-section" id="sipResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Total Investment:</span>
+                        <span class="result-value" id="totalInvestment">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount:</span>
+                        <span class="result-value" id="maturityAmount">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Gains:</span>
+                        <span class="result-value" id="totalGains">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax Calculator Modal -->
+    <div id="taxModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>💰 Tax Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('tax')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="annualIncome">Annual Income (₹)</label>
+                    <input type="number" id="annualIncome" placeholder="Enter annual income" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="taxRegime">Tax Regime</label>
+                    <select id="taxRegime">
+                        <option value="old">Old Regime</option>
+                        <option value="new">New Regime</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="deductions">Total Deductions (₹)</label>
+                    <input type="number" id="deductions" placeholder="Enter total deductions" min="0">
+                </div>
+                <button class="calculate-btn" onclick="calculateTax()">Calculate Tax</button>
+                <div class="result-section" id="taxResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Taxable Income:</span>
+                        <span class="result-value" id="taxableIncome">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Income Tax:</span>
+                        <span class="result-value" id="incomeTax">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Net Income:</span>
+                        <span class="result-value" id="netIncome">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FD Calculator Modal -->
+    <div id="fdModal" class="calculator-modal">
+        <div class="calculator-modal-content">
+            <div class="calculator-modal-header">
+                <h2>🏦 FD Calculator</h2>
+                <button class="close-calculator-modal" onclick="closeCalculatorModal('fd')">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="fdAmount">Principal Amount (₹)</label>
+                    <input type="number" id="fdAmount" placeholder="Enter principal amount" min="1000">
+                </div>
+                <div class="input-group">
+                    <label for="fdRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="fdRate" placeholder="Enter interest rate" min="1" max="15" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="fdTenure">Tenure (Years)</label>
+                    <input type="number" id="fdTenure" placeholder="Enter tenure" min="1" max="10">
+                </div>
+                <div class="input-group">
+                    <label for="compoundFreq">Compounding Frequency</label>
+                    <select id="compoundFreq">
+                        <option value="1">Annually</option>
+                        <option value="2">Half-Yearly</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12">Monthly</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="calculateFD()">Calculate FD</button>
+                <div class="result-section" id="fdResult" style="display: none;">
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount:</span>
+                        <span class="result-value" id="fdPrincipal">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount:</span>
+                        <span class="result-value" id="fdMaturity">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="fdInterest">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2>Create Account</h2>
+                <button class="close-auth-modal" onclick="closeSignupModal()">&times;</button>
+            </div>
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupFullname">Full Name</label>
+                    <input type="text" id="signupFullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Gmail</label>
+                    <input type="email" id="signupEmail" placeholder="your.email@gmail.com" pattern=".*@gmail\.com$" title="Please enter a valid Gmail address" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                    <button type="button" class="show-password-btn" onclick="togglePasswordVisibility('signupPassword', this)">
+                        👁️ Show Password
+                    </button>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="password-requirements">
+                        <ul>
+                            <li id="length">At least 8 characters</li>
+                            <li id="uppercase">One uppercase letter</li>
+                            <li id="special">One special character</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupMobile">Mobile Number</label>
+                    <input type="tel" id="signupMobile" placeholder="10-digit mobile number" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign In</a></p>
+            </div>
+            <div id="signupMessage" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2>Sign In</h2>
+                <button class="close-auth-modal" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <button type="button" class="show-password-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+                        👁️ Show Password
+                    </button>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Login</a></p>
+            </div>
+            <div id="loginMessage" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="logo-text">
+                        <span class="track">Track</span><span class="onomy">onomy</span>
+                    </div>
+                    <p class="footer-tagline">Your Smart Financial Companion</p>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+918262820855">📞 +91 82628 20855</a></li>
+                    <li><a href="mailto:pranavkapratwar106@gmail.com">✉️ pranavkapratwar106@gmail.com</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#tools">Financial Tools</a></li>
+                    <li><a href="#" onclick="showSignupModal()">Get Started</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/pranavkapratwar_10" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="#" class="social-link" onclick="showGmailPopup(event)">
+                        <i class="fab fa-x-twitter"></i> Twitter
+                    </a>
+                    <a href="https://www.linkedin.com/in/pranav-kapratwar-10j2005" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Trackonomy. All rights reserved.</p>
+            <p>Made with ❤️ for better financial management</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="landing.js"></script>
+</body>
+</html>

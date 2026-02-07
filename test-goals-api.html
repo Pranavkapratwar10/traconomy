@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Goals API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Goals API Test Page</h1>
+    <p>Use this page to test if the Goals API endpoints are working correctly.</p>
+
+    <!-- Test 1: Check if endpoint exists -->
+    <div class="test-section">
+        <h2>Test 1: Check Goals Endpoint</h2>
+        <p>This will call GET /api/goals/1 to see if the endpoint exists.</p>
+        <button onclick="testGetGoals()">Test GET /api/goals/1</button>
+        <div id="result1" class="result"></div>
+    </div>
+
+    <!-- Test 2: Create a goal -->
+    <div class="test-section">
+        <h2>Test 2: Create a Goal</h2>
+        <p>This will create a test goal for user ID 1.</p>
+        <button onclick="testCreateGoal()">Test POST /api/goals</button>
+        <div id="result2" class="result"></div>
+    </div>
+
+    <!-- Test 3: Get all goals -->
+    <div class="test-section">
+        <h2>Test 3: Get All Goals</h2>
+        <p>This will fetch all goals for user ID 1.</p>
+        <button onclick="testGetAllGoals()">Test GET /api/goals/1</button>
+        <div id="result3" class="result"></div>
+    </div>
+
+    <!-- Test 4: Update goal progress -->
+    <div class="test-section">
+        <h2>Test 4: Update Goal Progress</h2>
+        <p>This will add $100 to goal ID 1 (create a goal first!).</p>
+        <button onclick="testUpdateProgress()">Test PUT /api/goals/1/progress</button>
+        <div id="result4" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+
+        function showResult(elementId, message, isError = false) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = isError ? 'result error' : 'result success';
+        }
+
+        async function testGetGoals() {
+            try {
+                showResult('result1', 'Testing... Please wait...');
+                const response = await fetch(`${API_BASE}/api/goals/1`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                showResult('result1', 
+                    `✅ SUCCESS!\n\nStatus: ${response.status}\nResponse:\n${JSON.stringify(data, null, 2)}`
+                );
+            } catch (error) {
+                showResult('result1', 
+                    `❌ ERROR!\n\n${error.message}\n\nPossible causes:\n- Server not running\n- Goals API not registered\n- Server needs restart`,
+                    true
+                );
+            }
+        }
+
+        async function testCreateGoal() {
+            try {
+                showResult('result2', 'Creating goal... Please wait...');
+                
+                const goalData = {
+                    userId: 1,
+                    title: 'Test Goal - ' + new Date().toLocaleTimeString(),
+                    targetAmount: 1000,
+                    startDate: new Date().toISOString().split('T')[0],
+                    endDate: new Date(Date.now() + 90*24*60*60*1000).toISOString().split('T')[0]
+                };
+                
+                const response = await fetch(`${API_BASE}/api/goals`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(goalData)
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                showResult('result2', 
+                    `✅ SUCCESS!\n\nGoal Created!\nStatus: ${response.status}\nResponse:\n${JSON.stringify(data, null, 2)}\n\nGoal Data Sent:\n${JSON.stringify(goalData, null, 2)}`
+                );
+            } catch (error) {
+                showResult('result2', 
+                    `❌ ERROR!\n\n${error.message}\n\nPossible causes:\n- Server not running\n- Goals table not created\n- Invalid data format`,
+                    true
+                );
+            }
+        }
+
+        async function testGetAllGoals() {
+            try {
+                showResult('result3', 'Fetching goals... Please wait...');
+                const response = await fetch(`${API_BASE}/api/goals/1`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                const goalCount = data.goals ? data.goals.length : 0;
+                
+                showResult('result3', 
+                    `✅ SUCCESS!\n\nFound ${goalCount} goal(s)\nStatus: ${response.status}\nResponse:\n${JSON.stringify(data, null, 2)}`
+                );
+            } catch (error) {
+                showResult('result3', 
+                    `❌ ERROR!\n\n${error.message}`,
+                    true
+                );
+            }
+        }
+
+        async function testUpdateProgress() {
+            try {
+                showResult('result4', 'Updating progress... Please wait...');
+                
+                const response = await fetch(`${API_BASE}/api/goals/1/progress`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ amount: 100 })
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                showResult('result4', 
+                    `✅ SUCCESS!\n\nProgress Updated!\nStatus: ${response.status}\nResponse:\n${JSON.stringify(data, null, 2)}`
+                );
+            } catch (error) {
+                showResult('result4', 
+                    `❌ ERROR!\n\n${error.message}\n\nNote: You need to create a goal first (Test 2)`,
+                    true
+                );
+            }
+        }
+
+        // Auto-run first test on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('Auto-running Test 1...');
+                testGetGoals();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

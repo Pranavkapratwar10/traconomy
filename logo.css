@@ -1,0 +1,125 @@
+/* Logo Styles */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-image {
+    width: 45px;
+    height: 45px;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.logo-text .track {
+    color: #ffffff;
+}
+
+.logo-text .onomy {
+    color: #4caf50;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+/* Logo animation */
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+/* Hover effect */
+.logo-container {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover {
+    transform: translateY(-8px) scale(1.08);
+}
+
+.logo-container:hover .logo-image {
+    animation: logoPulseGlow 1.5s ease-in-out;
+}
+
+.logo-container:hover .logo-text {
+    animation: textColorChange 1.5s ease-in-out;
+}
+
+@keyframes logoPulseGlow {
+    0% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 0px rgba(76, 175, 80, 0));
+    }
+    25% {
+        transform: scale(1.15);
+        filter: brightness(1.3) drop-shadow(0 0 15px rgba(76, 175, 80, 0.8));
+    }
+    50% {
+        transform: scale(1.1);
+        filter: brightness(1.4) drop-shadow(0 0 20px rgba(76, 175, 80, 1));
+    }
+    75% {
+        transform: scale(1.15);
+        filter: brightness(1.3) drop-shadow(0 0 15px rgba(76, 175, 80, 0.8));
+    }
+    100% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 0px rgba(76, 175, 80, 0));
+    }
+}
+
+@keyframes textColorChange {
+    0% {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    25% {
+        color: #ffd700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 215, 0, 0.8);
+    }
+    50% {
+        color: #ffed4e;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 25px rgba(255, 237, 78, 1);
+    }
+    75% {
+        color: #ffd700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 215, 0, 0.8);
+    }
+    100% {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Dark theme adjustments */
+.dark-theme .logo-text .onomy {
+    color: #5edb64;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 15px rgba(94, 219, 100, 0.4);
+}
+
+.dark-theme .logo-image {
+    filter: brightness(1.1) drop-shadow(0 0 8px rgba(76, 175, 80, 0.3));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo-image {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .logo-text {
+        font-size: 1.4rem;
+    }
+}

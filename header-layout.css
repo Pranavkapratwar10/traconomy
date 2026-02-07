@@ -1,0 +1,109 @@
+/* ============================================
+   HEADER LAYOUT - FIXED POSITIONING
+   Ensures Back to Dashboard button is always top-right
+   ============================================ */
+
+/* Reset any conflicting styles */
+* {
+    box-sizing: border-box;
+}
+
+/* Header Container */
+.main-header {
+    background: var(--bg-secondary, white) !important;
+    border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    width: 100% !important;
+}
+
+/* Header Content - Flexbox Layout */
+.main-header .header-content {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 30px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    height: 70px !important;
+    width: 100% !important;
+}
+
+/* Logo Container - Left Side */
+.main-header .logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+}
+
+/* Header Actions - Right Side */
+.main-header .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    order: 2 !important;
+}
+
+/* Back Button - Top Right */
+.main-header .back-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    display: inline-block !important;
+}
+
+.main-header .back-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* Override any external modifications */
+.back-btn[fdprocessedid],
+.back-btn[data-processed] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 24px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header .header-content {
+        padding: 0 20px !important;
+        height: 60px !important;
+    }
+    
+    .main-header .back-btn {
+        padding: 10px 18px !important;
+        font-size: 0.95rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .header-content {
+        padding: 0 15px !important;
+    }
+    
+    .main-header .back-btn {
+        padding: 8px 16px !important;
+        font-size: 0.9rem !important;
+    }
+}

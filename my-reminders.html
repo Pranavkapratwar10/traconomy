@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reminders - Trackonomy</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="global-theme.css">
+    <link rel="stylesheet" href="global-layout.css">
+    <link rel="stylesheet" href="global-components.css">
+    <link rel="stylesheet" href="logo.css">
+    
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="my-reminders.css">
+</head>
+<body class="my-reminders-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="back-btn" onclick="goBackToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">🔔 My Reminders</h1>
+            <p class="page-subtitle">Never miss an important financial task</p>
+            <button class="add-reminder-btn" onclick="openAddReminderModal()">
+                ➕ Add New Reminder
+            </button>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all" onclick="filterReminders('all')">All</button>
+            <button class="filter-btn" data-filter="upcoming" onclick="filterReminders('upcoming')">Upcoming</button>
+            <button class="filter-btn" data-filter="today" onclick="filterReminders('today')">Today</button>
+            <button class="filter-btn" data-filter="overdue" onclick="filterReminders('overdue')">Overdue</button>
+            <button class="filter-btn" data-filter="completed" onclick="filterReminders('completed')">Completed</button>
+        </div>
+
+        <!-- Reminders Grid -->
+        <div class="reminders-grid" id="remindersGrid">
+            <!-- Reminders will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">🔔</div>
+            <h3>No Reminders Yet</h3>
+            <p>Create your first reminder to stay on top of your financial tasks!</p>
+            <button class="cta-btn" onclick="openAddReminderModal()">Create Reminder</button>
+        </div>
+    </main>
+
+    <!-- Add/Edit Reminder Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="reminder-modal" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Reminder</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="reminderForm" onsubmit="saveReminder(event)">
+                <div class="form-group">
+                    <label for="reminderDate">📅 Date *</label>
+                    <input type="date" id="reminderDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reminderTitle">✏️ Title *</label>
+                    <input type="text" id="reminderTitle" placeholder="e.g., Pay Credit Card Bill" required maxlength="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reminderNote">📝 Description</label>
+                    <textarea id="reminderNote" placeholder="Add details..." rows="4" maxlength="500"></textarea>
+                    <small class="char-count"><span id="charCount">0</span>/500</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>🕐 Time (Optional)</label>
+                    <div class="time-selector">
+                        <input type="number" id="reminderHour" min="1" max="12" placeholder="HH">
+                        <span>:</span>
+                        <input type="number" id="reminderMinute" min="0" max="59" placeholder="MM">
+                        <select id="reminderAmPm">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>⭐ Priority</label>
+                    <div class="priority-buttons">
+                        <button type="button" class="priority-btn" data-priority="low" onclick="setPriority('low')">
+                            🟢 Low
+                        </button>
+                        <button type="button" class="priority-btn active" data-priority="medium" onclick="setPriority('medium')">
+                            🟡 Medium
+                        </button>
+                        <button type="button" class="priority-btn" data-priority="high" onclick="setPriority('high')">
+                            🔴 High
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">💾 Save Reminder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="my-reminders.js"></script>
+</body>
+</html>

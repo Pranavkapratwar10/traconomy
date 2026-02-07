@@ -1,0 +1,92 @@
+<!-- This is the template structure for all pages -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGE_TITLE - Trackonomy</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="welcome.css">
+    <link rel="stylesheet" href="logo.css">
+    <link rel="stylesheet" href="PAGE_NAME.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="dashboard-header">
+        <div class="dashboard-header-content">
+            <div class="dashboard-logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="dashboard-logo-image">
+                <div class="dashboard-logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            
+            <div class="dashboard-header-right">
+                <div class="dashboard-profile-mini" onclick="toggleProfile()">
+                    <div class="dashboard-mini-avatar" id="miniAvatar">
+                        <span id="miniInitials"></span>
+                    </div>
+                    <span class="dashboard-mini-name" id="miniName"></span>
+                    <span class="dashboard-dropdown-arrow">▼</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Left Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-toggle-btn" onclick="toggleSidebar()">
+            <span class="toggle-icon" id="toggleIcon">«</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="javascript:void(0)" onclick="navigateToDashboard()" class="sidebar-link">
+                <span class="sidebar-icon">🏠</span>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+            <a href="javascript:void(0)" onclick="startTracking()" class="sidebar-link ACTIVE_ANALYTICS">
+                <span class="sidebar-icon">📊</span>
+                <span class="sidebar-text">Analytics</span>
+            </a>
+            <a href="javascript:void(0)" onclick="viewReports()" class="sidebar-link ACTIVE_REPORTS">
+                <span class="sidebar-icon">📈</span>
+                <span class="sidebar-text">Reports</span>
+            </a>
+            <a href="javascript:void(0)" onclick="navigateToReminders()" class="sidebar-link ACTIVE_REMINDERS">
+                <span class="sidebar-icon">🔔</span>
+                <span class="sidebar-text">Reminders</span>
+            </a>
+            <a href="javascript:void(0)" onclick="setGoals()" class="sidebar-link ACTIVE_GOALS">
+                <span class="sidebar-icon">🎯</span>
+                <span class="sidebar-text">Goals</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openTools()" class="sidebar-link ACTIVE_TOOLS">
+                <span class="sidebar-icon">🧮</span>
+                <span class="sidebar-text">Tools</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openSettings()" class="sidebar-link">
+                <span class="sidebar-icon">⚙️</span>
+                <span class="sidebar-text">Settings</span>
+            </a>
+        </nav>
+    </aside>
+    
+    <!-- Main PAGE Content -->
+    <main class="dashboard-main-content" id="dashboardMainContent">
+        <!-- PAGE SPECIFIC CONTENT GOES HERE -->
+    </main>
+    
+    <!-- Profile Dropdown -->
+    <div class="profile-dropdown" id="profileDropdown">
+        <!-- Profile dropdown content -->
+    </div>
+    
+    <!-- Overlay for dropdown -->
+    <div class="overlay" id="overlay" onclick="closeProfile()"></div>
+    
+    <!-- Page-specific scripts -->
+    <script src="PAGE_NAME.js"></script>
+</body>
+</html>

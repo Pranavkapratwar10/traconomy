@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Trackonomy</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="logo.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                    <span class="admin-badge">ADMIN</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <span class="theme-icon" id="themeIcon">🌙</span>
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="admin-container">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <h3>Total Users</h3>
+                    <p class="stat-value" id="totalUsers">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3>Total Transactions</h3>
+                    <p class="stat-value" id="totalTransactions">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔔</div>
+                <div class="stat-content">
+                    <h3>Active Reminders</h3>
+                    <p class="stat-value" id="activeReminders">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3>Active Goals</h3>
+                    <p class="stat-value" id="activeGoals">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="users-section">
+            <div class="section-header">
+                <h2>👥 All Users</h2>
+                <button class="refresh-btn" onclick="loadUsers()">
+                    <span>🔄</span> Refresh
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Email Modal -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📧 Send Email to User</h2>
+                <button class="close-btn" onclick="closeEmailModal()">&times;</button>
+            </div>
+            <form class="email-form" id="emailForm">
+                <div class="form-group">
+                    <label>To:</label>
+                    <input type="email" id="recipientEmail" readonly>
+                    <small id="recipientName"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailSubject">Subject *</label>
+                    <input type="text" id="emailSubject" placeholder="Enter email subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailBody">Message *</label>
+                    <textarea id="emailBody" rows="8" placeholder="Enter your message..." required></textarea>
+                    <small class="char-count"><span id="emailCharCount">0</span> characters</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeEmailModal()">Cancel</button>
+                    <button type="submit" class="btn-send">📧 Send Email</button>
+                </div>
+            </form>
+            <div class="email-message" id="emailMessage"></div>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal" id="userDetailsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>👤 User Details</h2>
+                <button class="close-btn" onclick="closeUserDetailsModal()">&times;</button>
+            </div>
+            <div class="user-details-content" id="userDetailsContent">
+                <!-- User details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

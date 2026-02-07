@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Trackonomy</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    
+    <!-- ✅ GLOBAL STYLES (Required) -->
+    <link rel="stylesheet" href="global-theme.css">
+    <link rel="stylesheet" href="global-layout.css">
+    <link rel="stylesheet" href="global-components.css">
+    <link rel="stylesheet" href="logo.css">
+    
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="analytics.css">
+    
+    <!-- Chart.js and jsPDF -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="analytics-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Trackonomy Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="track">Track</span><span class="onomy">onomy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="back-btn" onclick="goBackToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+    
+    <!-- Analytics Container -->
+    <div class="analytics-container">
+        <div class="analytics-header">
+            <h1>📊 Analytics Dashboard</h1>
+            <p class="analytics-period-info" id="analyticsPeriodInfo" style="color: #667eea; font-size: 14px; margin-top: 5px; font-weight: 600;"></p>
+            <div class="analytics-summary" id="analyticsSummary">
+                <div class="summary-card total">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-content">
+                        <h3>Total Transactions</h3>
+                        <p class="summary-value" id="totalTransactions">0</p>
+                    </div>
+                </div>
+                <div class="summary-card saving">
+                    <div class="summary-icon">📈</div>
+                    <div class="summary-content">
+                        <h3>Total Savings</h3>
+                        <p class="summary-value" id="totalSavings">$0.00</p>
+                    </div>
+                </div>
+                <div class="summary-card expense">
+                    <div class="summary-icon">📉</div>
+                    <div class="summary-content">
+                        <h3>Total Expenses</h3>
+                        <p class="summary-value" id="totalExpenses">$0.00</p>
+                    </div>
+                </div>
+                <div class="summary-card balance">
+                    <div class="summary-icon">⚖️</div>
+                    <div class="summary-content">
+                        <h3>Net Balance</h3>
+                        <p class="summary-value" id="netBalance">$0.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Time Period Filter -->
+        <div class="period-filter">
+            <div class="filter-section">
+                <label for="periodSelect">📅 Time Period:</label>
+                <select id="periodSelect" onchange="updateCharts()">
+                    <option value="current-month" selected>Current Month</option>
+                    <option value="7">Last 7 Days</option>
+                    <option value="30">Last 30 Days</option>
+                    <option value="90">Last 3 Months</option>
+                    <option value="180">Last 6 Months</option>
+                    <option value="365">Last Year</option>
+                    <option value="all">All Time</option>
+                    <option value="custom">Custom Date Range</option>
+                </select>
+                
+                <label for="categoryTypeFilter">📂 Category Type:</label>
+                <select id="categoryTypeFilter" onchange="updateCategoryOptions()">
+                    <option value="all">All Categories</option>
+                    <option value="saving">Savings Categories</option>
+                    <option value="expense">Expense Categories</option>
+                </select>
+                
+                <label for="categoryFilter">🏷️ Specific Category:</label>
+                <select id="categoryFilter" onchange="updateCharts()">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+            
+            <div class="date-range-section" id="dateRangeSection" style="display: none;">
+                <div class="date-inputs">
+                    <div class="date-input-group">
+                        <label for="startDate">From:</label>
+                        <input type="date" id="startDate" onchange="updateChartsWithDateRange()">
+                    </div>
+                    <div class="date-input-group">
+                        <label for="endDate">To:</label>
+                        <input type="date" id="endDate" onchange="updateChartsWithDateRange()">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="view-transactions-btn" onclick="showTransactionList()">📋 View All Transactions</button>
+                <button class="refresh-btn" onclick="refreshAnalytics()">🔄 Refresh</button>
+                <button class="download-btn" onclick="downloadPDF()">📄 Download PDF</button>
+                <button class="clear-filters-btn" onclick="clearAllFilters()">🗑️ Clear Filters</button>
+            </div>
+        </div>
+        
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>💰 Savings vs Expenses</h3>
+                    <p>Overall distribution of your money flow</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="savingsExpensesPieChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📈 Monthly Trends</h3>
+                    <p>Track your financial progress over time</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>🏦 Savings by Category</h3>
+                    <p>Where your savings are allocated</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="savingsCategoriesChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>💸 Expenses by Category</h3>
+                    <p>Your spending breakdown by category</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="expensesCategoriesChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📅 Weekly Activity Pattern</h3>
+                    <p>Your transaction patterns by day of week</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="weeklyActivityChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>💵 Transaction Amount Distribution</h3>
+                    <p>Frequency of different transaction amounts</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="amountDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Insights Section -->
+        <div class="insights-section">
+            <h2>🔍 Financial Insights</h2>
+            <div class="insights-grid" id="insightsGrid"></div>
+        </div>
+    </div>
+    
+    </main>
+    
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon"></span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Loading analytics...</p>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="global-navigation.js"></script>
+    <script src="shared-navigation.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>
